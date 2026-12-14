@@ -2,7 +2,7 @@
 
 Pegada de carbono de frotas. Aplicação de linha de comando em **Python**, com camadas **MVC**, que cadastra empresas, registra consumos e calcula as emissões em **toneladas de CO₂ equivalente (tCO₂e)**. Tem também uma **vitrine web** que roda o mesmo cálculo no navegador.
 
-**Vitrine:** https://jvmedeiros7.github.io/REPO_NOME/
+**Vitrine:** https://jvmedeiros7.github.io/carbonwise-web/
 
 > Projeto acadêmico do 1º período de Análise e Desenvolvimento de Sistemas na [CESAR School](https://www.cesar.school/), feito em equipe (créditos abaixo).
 
@@ -47,8 +47,8 @@ carbonwise/
 Requer Python 3. Não há dependências externas.
 
 ```bash
-git clone https://github.com/JvMedeiros7/REPO_NOME.git
-cd REPO_NOME
+git clone https://github.com/JvMedeiros7/carbonwise-web.git
+cd carbonwise-web
 python main.py
 ```
 
