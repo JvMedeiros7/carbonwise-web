@@ -29,11 +29,11 @@ export type FonteInfo = {
 
 /** Ordem de exibição: a mesma da assinatura de calcular_co2 no Python. */
 export const FONTES: FonteInfo[] = [
-  { chave: 'energia', rotulo: 'Energia elétrica', unidade: 'kWh', porUnidade: 'kWh', cor: '#7c5cff' },
-  { chave: 'combustivel', rotulo: 'Combustível (diesel)', unidade: 'L', porUnidade: 'litro', cor: '#3d8bff' },
-  { chave: 'transporte', rotulo: 'Transporte', unidade: 'km', porUnidade: 'km', cor: '#ff7aa8' },
-  { chave: 'residuos', rotulo: 'Resíduos', unidade: 'kg', porUnidade: 'kg', cor: '#c8c8c4' },
-  { chave: 'agua', rotulo: 'Água', unidade: 'L', porUnidade: 'litro', cor: '#5f5f5b' },
+  { chave: 'energia', rotulo: 'Energia elétrica', unidade: 'kWh', porUnidade: 'kWh', cor: '#c8f169' },
+  { chave: 'combustivel', rotulo: 'Combustível (diesel)', unidade: 'L', porUnidade: 'litro', cor: '#e8b04b' },
+  { chave: 'transporte', rotulo: 'Transporte', unidade: 'km', porUnidade: 'km', cor: '#5fd38d' },
+  { chave: 'residuos', rotulo: 'Resíduos', unidade: 'kg', porUnidade: 'kg', cor: '#b08a63' },
+  { chave: 'agua', rotulo: 'Água', unidade: 'L', porUnidade: 'litro', cor: '#6cc3d5' },
 ]
 
 export const CONSUMO_VAZIO: Consumo = { energia: 0, combustivel: 0, transporte: 0, residuos: 0, agua: 0 }
