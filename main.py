@@ -35,7 +35,13 @@ def main():
             nome_empresa = input('Nome da empresa: ')
             qtd_frota = input('Digite a quantidade de veiculos da frota: ')
             
-            cadastrar_empresa(cnpj_empresa, nome_empresa, qtd_frota) #Chamada da funcao cadastrar empresa
+            if cadastrar_empresa(cnpj_empresa, nome_empresa, qtd_frota):
+                print("\nCadastro realizado com sucesso!")
+                print(f"   CNPJ  : {cnpj_empresa.strip()}")
+                print(f"   Nome  : {nome_empresa.strip()}")
+                print(f"   Frota : {qtd_frota.strip()} veículos")
+            else:
+                print("\nCadastro não realizado. Verifique os erros acima.")
             
         elif opcao == "2":
             beneficiosAplicacao()

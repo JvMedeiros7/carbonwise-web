@@ -13,70 +13,52 @@ from database.db import banco_dados
 # PESSOA 3: Cadastro Inicial (Create)
 # ==============================================================================
 def cadastrar_empresa(cnpj: str, nome: str, frota_str: str) -> bool:
-    
-    print("\n===== CADASTRO DE EMPRESA =====")
-    cnpj = input("Digite o CNPJ da empresa: ").strip()
-    
+    """
+    Função da Pessoa 3: Cadastra uma nova empresa no dicionário 'banco_dados'.
+
+    Os dados chegam prontos do menu (main.py). A função apenas valida e grava:
+    não pede nada ao usuário e não chama a si mesma.
+
+    Parâmetros:
+        cnpj (str): O CNPJ que servirá como chave única no dicionário.
+        nome (str): Nome fantasia da empresa.
+        frota_str (str): Quantidade de veículos da frota (recebido como texto do input).
+
+    Retorna:
+        bool: True se cadastrada com sucesso, False caso contrário.
+    """
+    cnpj = (cnpj or "").strip()
+    nome = (nome or "").strip()
+    frota_str = (frota_str or "").strip()
+
+    if not cnpj:
+        print("Erro: CNPJ não pode ser vazio.")
+        return False
+
     if cnpj in banco_dados:
         print(f"Erro: CNPJ '{cnpj}' já cadastrado.")
         return False
 
-    if not cnpj:
-        print("Erro: CNPJ não pode ser vazio.")
-        return
-
-    nome = input("Digite o nome fantasia da empresa: ").strip()
-
     if not nome:
         print("Erro: Nome não pode ser vazio.")
-        return
+        return False
 
-    frota_str = input("Digite a quantidade de veículos da frota: ").strip()
     try:
         frota = int(frota_str)
     except ValueError:
         print(f"Erro: '{frota_str}' não é um número inteiro válido para a frota.")
         return False
 
-    sucesso = cadastrar_empresa(cnpj, nome, frota_str)
-
-    if sucesso:
-        print(f"\n✔ Cadastro realizado com sucesso!")
-        print(f"   CNPJ  : {cnpj}")
-        print(f"   Nome  : {nome}")
-        print(f"   Frota : {frota_str} veículos")
-    else:
-        print("\n✘ Cadastro não realizado. Verifique os erros acima.")
-    
+    if frota < 0:
+        print("Erro: A frota não pode ser negativa.")
+        return False
 
     banco_dados[cnpj] = {
         "nome": nome,
-        "frota": frota_str,
+        "frota": frota,
         "consumos": []
     }
-
-
-
-    """
-    Função da Pessoa 3: Cadastra uma nova empresa no dicionário 'banco_dados'.
-    
-    Parâmetros:
-        cnpj (str): O CNPJ que servirá como chave única no dicionário.
-        nome (str): Nome fantasia da empresa.
-        frota_str (str): Quantidade de veículos da frota (recebido como texto do input).
-        
-    Retorna:
-        bool: True se cadastrada com sucesso, False caso contrário.
-        
-    Desafios/Foco Técnico para Pessoa 3:
-        1. Utilizar bloco try-except para converter 'frota_str' para um número inteiro.
-           Se falhar (ValueError), exibir mensagem de erro e não cadastrar.
-        2. Evitar o cadastro de CNPJs duplicados. Verificar se o 'cnpj' já existe
-           como chave no dicionário 'banco_dados'.
-        3. Criar a estrutura interna da empresa (ex: dicionário com chaves 'nome',
-           'frota' e uma lista vazia de 'consumos').
-    """
-    
+    return True
 
 
 # ==============================================================================
