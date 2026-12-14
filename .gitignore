@@ -132,3 +132,7 @@ cython_debug/
 *.swo
 *.sublime-project
 *.sublime-workspace
+
+# vitrine web
+web/node_modules/
+web/dist/

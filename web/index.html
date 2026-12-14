@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>carbonwise · pegada de carbono de frotas</title>
+    <meta
+      name="description"
+      content="Calcule as emissões de CO₂ de uma frota a partir do consumo de combustível, energia, transporte, resíduos e água. Projeto do 1º período de ADS na CESAR School, em Python com camadas MVC."
+    />
+    <meta name="theme-color" content="#0b0b0c" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d8bff'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%230b0b0c'%3Ecw%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="pular" href="#calculadora">pular para a calculadora</a>
+
+    <header class="topo">
+      <a class="marca" href="#inicio" aria-label="carbonwise, início">
+        <span class="marca-selo">cw</span><span>carbonwise</span>
+      </a>
+      <nav class="menu" aria-label="seções">
+        <a href="#calculadora">calculadora</a>
+        <a href="#como-funciona">como funciona</a>
+        <a href="#terminal">terminal</a>
+        <a href="#equipe">equipe</a>
+      </nav>
+      <a class="botao-borda" href="https://github.com/JvMedeiros7" target="_blank" rel="noreferrer">github ↗</a>
+      <div class="progresso" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <!-- (01) topo -->
+      <section id="inicio" class="hero">
+        <div class="campo" aria-hidden="true"></div>
+        <div class="hero-grade conteudo">
+          <div class="hero-texto">
+            <div class="chips">
+              <span class="chip chip-ponto">projeto acadêmico · CESAR School</span>
+              <span class="chip">python · mvc · linha de comando</span>
+            </div>
+            <p class="rotulo">recife, pe · 1º período de ADS</p>
+            <h1 class="titulo-hero">carbonwise<span class="ponto">.</span></h1>
+            <p class="bio">
+              Pegada de carbono de frotas. Cadastre a empresa, registre o consumo de combustível, energia,
+              transporte, resíduos e água e veja as emissões em toneladas de CO₂ equivalente.
+            </p>
+            <div class="acoes">
+              <a class="botao-claro" href="#calculadora">calcular agora ↓</a>
+              <a class="botao-borda" href="#terminal">ver o terminal →</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="relatório da empresa de exemplo">
+            <div class="janela-barra">
+              <span class="bolinhas"><i></i><i></i><i></i></span>
+              <span class="janela-titulo">relatorio · empresa exemplo ltda</span>
+            </div>
+            <div class="hero-card-corpo">
+              <p class="rotulo">emissões totais</p>
+              <p class="numero-grande"><span id="hero-total">0,000</span><small>tCO₂e</small></p>
+              <div class="barra-fontes" id="hero-barra"></div>
+              <dl class="hero-dados">
+                <div><dt>frota</dt><dd id="hero-frota">5 veículos</dd></div>
+                <div><dt>por veículo</dt><dd id="hero-veiculo">0,000 t</dd></div>
+                <div><dt>consumos</dt><dd id="hero-consumos">2</dd></div>
+              </dl>
+              <p class="nota">dados do banco de exemplo do projeto (database/db.py)</p>
+            </div>
+          </aside>
+        </div>
+        <div class="faixa" aria-hidden="true">
+          <div class="faixa-trilho">
+            <span>Python</span><i>✳</i><span>MVC</span><i>✳</i><span>CLI</span><i>✳</i><span>unittest</span><i>✳</i><span>TypeScript</span><i>✳</i><span>Vite</span><i>✳</i><span>Vitest</span><i>✳</i><span>GitHub Pages</span><i>✳</i>
+            <span>Python</span><i>✳</i><span>MVC</span><i>✳</i><span>CLI</span><i>✳</i><span>unittest</span><i>✳</i><span>TypeScript</span><i>✳</i><span>Vite</span><i>✳</i><span>Vitest</span><i>✳</i><span>GitHub Pages</span><i>✳</i>
+          </div>
+        </div>
+      </section>
+
+      <!-- (02) calculadora -->
+      <section id="calculadora" class="secao conteudo">
+        <div class="cabecalho-secao revelar">
+          <p class="indice"><b>(02)</b><span class="traco"></span>calculadora</p>
+          <h2 class="titulo-secao">Quanto a sua frota emite<span class="ponto">.</span></h2>
+          <p class="sub">
+            O mesmo fluxo do terminal: cadastro, registro de consumo e relatório. A conta roda no navegador com os
+            fatores do código Python.
+          </p>
+        </div>
+
+        <div class="calc-grade">
+          <div class="calc-entradas">
+            <form class="cartao revelar" id="form-empresa" novalidate>
+              <div class="cartao-topo">
+                <span class="passo">1</span>
+                <h3>Empresa</h3>
+                <span class="tag-mono">opção 1 · fazer cadastro</span>
+              </div>
+              <div class="campos campos-3">
+                <label class="campo-form">
+                  <span>CNPJ</span>
+                  <input name="cnpj" inputmode="numeric" autocomplete="off" />
+                </label>
+                <label class="campo-form campo-largo">
+                  <span>Nome fantasia</span>
+                  <input name="nome" autocomplete="off" />
+                </label>
+                <label class="campo-form">
+                  <span>Frota</span>
+                  <div class="com-unidade"><input name="frota" inputmode="numeric" /><em>veículos</em></div>
+                </label>
+              </div>
+              <p class="mensagem" id="msg-empresa" role="status" aria-live="polite"></p>
+            </form>
+
+            <form class="cartao revelar" id="form-consumo" novalidate>
+              <div class="cartao-topo">
+                <span class="passo">2</span>
+                <h3>Registrar consumo</h3>
+                <span class="tag-mono">opção 3</span>
+              </div>
+              <div class="campos campos-consumo" id="campos-consumo"></div>
+              <div class="linha-acoes">
+                <p class="mensagem" id="msg-consumo" role="status" aria-live="polite"></p>
+                <button class="botao-acento" type="submit">+ registrar consumo</button>
+              </div>
+            </form>
+
+            <div class="cartao revelar">
+              <div class="cartao-topo">
+                <span class="passo">3</span>
+                <h3>Histórico</h3>
+                <span class="tag-mono" id="contagem">0 registros</span>
+                <button class="botao-texto" type="button" id="exemplo">usar exemplo</button>
+              </div>
+              <div class="tabela-rolagem">
+                <table class="tabela">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>kWh</th>
+                      <th>L diesel</th>
+                      <th>km</th>
+                      <th>kg resíduos</th>
+                      <th>L água</th>
+                      <th>tCO₂e</th>
+                      <th><span class="sr">remover</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="historico"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <aside class="relatorio revelar" aria-labelledby="titulo-relatorio">
+            <div class="janela-barra">
+              <span class="bolinhas"><i></i><i></i><i></i></span>
+              <span class="janela-titulo" id="titulo-relatorio">relatório</span>
+            </div>
+            <div class="relatorio-corpo">
+              <p class="rotulo" id="rel-empresa">empresa</p>
+              <p class="numero-grande"><span id="rel-total">0,000</span><small>tCO₂e</small></p>
+              <div class="rel-meta">
+                <div><span>em kg</span><b id="rel-kg">0</b></div>
+                <div><span>por veículo</span><b id="rel-veiculo">sem frota</b></div>
+              </div>
+              <div class="barra-fontes grande" id="rel-barra"></div>
+              <ul class="legenda" id="rel-legenda"></ul>
+              <pre class="formula" id="rel-formula" aria-label="conta"></pre>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- (03) como funciona -->
+      <section id="como-funciona" class="secao conteudo">
+        <div class="cabecalho-secao revelar">
+          <p class="indice"><b>(03)</b><span class="traco"></span>como funciona</p>
+          <h2 class="titulo-secao">Litros e kWh entram.<br /><span class="apagado">Toneladas de CO₂ saem.</span></h2>
+        </div>
+
+        <div class="como-grade">
+          <div class="cartao revelar">
+            <div class="cartao-topo"><h3>Fatores de emissão</h3><span class="tag-mono">calculadora_controller.py</span></div>
+            <table class="tabela tabela-fatores">
+              <thead><tr><th>Fonte</th><th>kg CO₂e por unidade</th></tr></thead>
+              <tbody id="fatores"></tbody>
+            </table>
+            <p class="nota">Fatores definidos pela equipe no projeto acadêmico, usados como referência didática.</p>
+          </div>
+
+          <div class="cartao revelar">
+            <div class="cartao-topo"><h3>A conta</h3><span class="tag-mono">calcular_co2()</span></div>
+            <pre class="codigo"><code><span class="c-k">def</span> <span class="c-f">calcular_co2</span>(kwh, litros, km, kg, agua):
+    total_kg = (kwh    <span class="c-o">*</span> <span class="c-n">0.08</span>
+              <span class="c-o">+</span> litros <span class="c-o">*</span> <span class="c-n">2.68</span>
+              <span class="c-o">+</span> km     <span class="c-o">*</span> <span class="c-n">0.3</span>
+              <span class="c-o">+</span> kg     <span class="c-o">*</span> <span class="c-n">0.5</span>
+              <span class="c-o">+</span> agua   <span class="c-o">*</span> <span class="c-n">0.00034</span>)
+    <span class="c-k">return</span> total_kg <span class="c-o">/</span> <span class="c-n">1000</span>  <span class="c-c"># kg para toneladas</span></code></pre>
+            <p class="nota">A versão web é uma porta em TypeScript. Um teste roda o Python e confere que os dois lados dão o mesmo número.</p>
+          </div>
+
+          <div class="cartao cartao-mvc revelar">
+            <div class="cartao-topo"><h3>Camadas MVC</h3><span class="tag-mono">python main.py</span></div>
+            <ol class="mvc">
+              <li><b>main.py</b><span>ponto de entrada e laço do menu</span></li>
+              <li><b>views/</b><span>menu e relatórios no terminal</span></li>
+              <li><b>controllers/</b><span>cadastro, consumo, frota e cálculo de CO₂</span></li>
+              <li><b>models/</b><span>schema da empresa</span></li>
+              <li><b>database/</b><span>banco em memória (dicionários)</span></li>
+              <li><b>tests/</b><span>unittest: cadastro e motor de cálculo</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- (04) terminal -->
+      <section id="terminal" class="secao conteudo">
+        <div class="cabecalho-secao revelar">
+          <p class="indice"><b>(04)</b><span class="traco"></span>terminal</p>
+          <h2 class="titulo-secao">Onde tudo começou<span class="ponto">.</span></h2>
+          <p class="sub">Uma sessão real do programa em linha de comando: cadastro de uma empresa e registro de consumo.</p>
+        </div>
+        <div class="terminal revelar" aria-label="sessão do programa no terminal">
+          <div class="janela-barra">
+            <span class="bolinhas"><i></i><i></i><i></i></span>
+            <span class="janela-titulo">python main.py · carbonwise</span>
+            <button class="botao-texto" type="button" id="replay">↻ repetir</button>
+          </div>
+          <pre class="terminal-corpo" id="terminal-corpo"></pre>
+        </div>
+      </section>
+
+      <!-- (05) equipe -->
+      <section id="equipe" class="secao conteudo">
+        <div class="cabecalho-secao revelar">
+          <p class="indice"><b>(05)</b><span class="traco"></span>equipe</p>
+          <h2 class="titulo-secao">Feito em equipe<span class="ponto">.</span></h2>
+          <p class="sub">
+            Projeto do 1º período de Análise e Desenvolvimento de Sistemas na CESAR School. Cada integrante ficou com um
+            módulo: integração e menu, motor de cálculo, cadastro, registro de consumo, relatórios e manutenção de dados.
+          </p>
+        </div>
+        <ul class="equipe revelar">
+          <li><b>João Vitor de Medeiros</b><a href="https://github.com/JvMedeiros7" target="_blank" rel="noreferrer">@JvMedeiros7</a></li>
+          <li><b>Laura Brayner</b><a href="https://github.com/laurabrayner" target="_blank" rel="noreferrer">@laurabrayner</a></li>
+          <li><b>Carlos Eduardo (Cadu) Melo e Silva</b><span></span></li>
+          <li><b>João Guilherme Dornelas</b><a href="https://github.com/vdornelass" target="_blank" rel="noreferrer">@vdornelass</a></li>
+          <li><b>Anderson Campos Pedrosa Santos</b><a href="https://github.com/acampospsantos" target="_blank" rel="noreferrer">@acampospsantos</a></li>
+        </ul>
+        <p class="nota revelar">
+          Depois da entrega, João Vitor corrigiu o cadastro (a opção 1 entrava em recursão infinita), escreveu os testes e
+          criou esta vitrine web.
+        </p>
+      </section>
+    </main>
+
+    <footer class="rodape conteudo">
+      <p class="rotulo">código aberto</p>
+      <a class="rodape-grande" href="https://github.com/JvMedeiros7" target="_blank" rel="noreferrer">github.com/JvMedeiros7<span class="ponto">.</span></a>
+      <div class="rodape-linha">
+        <span>carbonwise · CESAR School · ADS</span>
+        <span>feito em Recife, PE</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
